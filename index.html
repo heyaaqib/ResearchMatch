@@ -45,7 +45,7 @@ a{color:var(--accent)}a:hover{color:var(--accent2)}
 /* nav */
 nav.pill{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(22,22,26,.72);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;white-space:nowrap}
 nav.pill b{letter-spacing:-.01em}
-nav.pill a{color:var(--soft);text-decoration:none}
+nav.pill a{color:var(--soft);text-decoration:none;padding:10px 2px}
 nav.pill a:hover{color:var(--text)}
 nav.pill a.cta{background:var(--text);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:600}
 
@@ -74,7 +74,7 @@ nav.pill a.cta{background:var(--text);color:var(--bg);padding:8px 16px;border-ra
 .hero-meta{position:absolute;left:50%;transform:translateX(-50%);top:84px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);z-index:2;text-align:center}
 
 /* sections */
-section.block{padding:110px 0 30px;scroll-margin-top:-30px}
+section.block{padding-top:110px;padding-bottom:30px;scroll-margin-top:-30px}
 #profile.pulse fieldset{animation:pulse 1.4s ease}
 @keyframes pulse{0%,30%{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,122,26,.25)}100%{border-color:var(--line);box-shadow:none}}
 section.block h2{font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-.035em;font-weight:900;margin:12px 0 14px}
@@ -85,9 +85,9 @@ section.block .lede{color:var(--soft);max-width:720px;margin:0 0 30px}
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 fieldset{min-width:0;margin:0;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px}
 legend{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 6px}
-fieldset label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft);margin:7px 0}
-select,input[type=search]{width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
-input[type=checkbox]{accent-color:var(--accent);margin-top:4px}
+fieldset label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft);margin:2px 0;min-height:40px;cursor:pointer}
+select,input[type=search]{min-height:44px;width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
+input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px;flex:none;margin:0}
 .hint{font-size:12px;color:var(--muted);margin-top:6px}
 .formfoot{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 
@@ -117,10 +117,10 @@ input[type=checkbox]{accent-color:var(--accent);margin-top:4px}
 .days{color:var(--accent);font-weight:600}
 ul.tight{margin:0;padding-left:18px;font-size:13px;color:var(--warn)}
 ul.tight li{margin:2px 0}
-details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;padding:10px 0}
 details[open] summary{margin-bottom:8px}
 details .why{font-size:13px;color:var(--muted)}
-details .src{font-size:13px;margin-top:6px}
+details .src{font-size:13px;margin-top:6px;line-height:2.4}
 .subhead{margin:44px 0 12px;font-size:20px;letter-spacing:-.02em}
 .empty{border:1px dashed var(--line2);border-radius:14px;padding:22px;color:var(--soft)}
 
@@ -142,14 +142,26 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding:40px 0 60px;col
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 
 @media (max-width:760px){
-  nav.pill{gap:12px;padding-left:14px;font-size:13px}nav.pill .hide-sm{display:none}
-  .count{left:20px;right:auto;text-align:left;bottom:auto;top:120px}
-  .count .big{font-size:110px}
-  .hero-copy{bottom:28px}
+  nav.pill{gap:12px;padding-left:14px;font-size:13px;top:12px;max-width:calc(100vw - 24px)}nav.pill .hide-sm{display:none}
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:96px 20px 32px}
+  .count,.hero-copy{position:relative;left:auto;right:auto;top:auto;bottom:auto;text-align:left}
+  .count{order:0}.hero-copy{order:1;max-width:none}
+  .count .big{font-size:96px}
+  .hero-copy::before{inset:-30px -20px -20px -20px}
   .cards{grid-template-columns:1fr}
-  .tunnel{opacity:.45}
+  .tunnel{opacity:.28}
   .hero-meta{display:none}
+  .wrap{padding:0 20px}
+  .tally{gap:18px}
+  .tablewrap{border:0;border-radius:0;overflow:visible}
+  .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+  .tablewrap thead{display:none}
+  .tablewrap tr{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:12px;padding:6px 0}
+  .tablewrap td{border:0;padding:7px 16px}
+  .tablewrap td[data-label]::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+  .filters>*{flex:1 1 100%}
 }
+@media (max-width:400px){nav.pill a:not(.cta){display:none}}
 @media (prefers-reduced-motion:reduce){
   .ring{animation:none;opacity:.15;transform:translate(-50%,-50%) scale(.6)}
   .card{animation:none;opacity:1;transform:none}
@@ -743,7 +755,7 @@ function runMatch(profile, scroll) {
   $('tally').innerHTML = `<div><b>${matches.length}</b>you can apply to</div><div><b>${realistic}</b>realistic</div><div><b>${ineligible.length}</b>closed to you</div>`;
   $('matches').innerHTML = matches.length ? matches.map((r, i) => card(r, cur, i)).join('') : '<p class="empty">No programme passes the eligibility checks for this profile.</p>';
   $('ineligibleHead').textContent = `${ineligible.length} programmes you can't apply to, and why`;
-  $('ineligible').innerHTML = ineligible.map((r) => `<tr><td><b>${esc(r.program.name)}</b><br><span class="muted">${esc(r.program.hostCity)}</span></td><td style="color:var(--bad)">${r.eligibility.blocks.map(esc).join(' ')}</td></tr>`).join('');
+  $('ineligible').innerHTML = ineligible.map((r) => `<tr><td><b>${esc(r.program.name)}</b><br><span class="muted">${esc(r.program.hostCity)}</span></td><td data-label="Why you can't apply" style="color:var(--bad)">${r.eligibility.blocks.map(esc).join(' ')}</td></tr>`).join('');
   $('other').innerHTML = otherRoutes.map((r, i) => card(r, cur, i)).join('');
   const sec = $('results');
   sec.hidden = false;
@@ -784,12 +796,12 @@ function renderTable() {
   document.querySelector('#table tbody').innerHTML = rows.map((p) => `<tr id="row-${esc(p.id)}">
     <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.provider)}</span>
       <details><summary>Sources and changes</summary><div class="src">${sources(p)}</div><div class="why" style="margin-top:6px">Changed from v1: ${esc(p.changesFromV1)}</div>${p.notes ? `<div class="why">${esc(p.notes)}</div>` : ''}<div class="why" style="margin-top:6px"><a href="${issueUrl(p)}" target="_blank" rel="noopener">Report an error in this entry</a></div></details></td>
-    <td>${esc(p.hostCity)}<br><span class="muted">${LABEL.region[p.region]}</span></td>
-    <td>${LABEL.mechanism[p.mechanism]}</td>
-    <td class="st-${p.status}">${LABEL.status[p.status]}</td>
-    <td>${payText(p, cur)}</td>
-    <td>${deadlineText(p)}</td>
-    <td class="mono" style="font-size:12px">${p.lastVerified}<br><span class="muted">${p.confidence} confidence</span></td>
+    <td data-label="Where">${esc(p.hostCity)}<br><span class="muted">${LABEL.region[p.region]}</span></td>
+    <td data-label="Type">${LABEL.mechanism[p.mechanism]}</td>
+    <td data-label="Status" class="st-${p.status}">${LABEL.status[p.status]}</td>
+    <td data-label="Pay">${payText(p, cur)}</td>
+    <td data-label="Deadline">${deadlineText(p)}</td>
+    <td data-label="Checked" class="mono" style="font-size:12px">${p.lastVerified}<br><span class="muted">${p.confidence} confidence</span></td>
   </tr>`).join('');
 }
 ['q', 'fRegion', 'fMech', 'fStatus', 'cur'].forEach((id) => $(id).addEventListener('input', renderTable));
@@ -810,10 +822,10 @@ $('roiNote').textContent = `${livingCosts.method} Only places with a sourced off
 const roiRows = programs.map((p) => ({ p, s: surplusEUR(p, 'solo', fx, livingCosts) })).filter((x) => x.s).sort((a, b) => b.s.surplus - a.s.surplus);
 document.querySelector('#roi tbody').innerHTML = roiRows.map(({ p, s }) => `<tr>
   <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.hostCity)}</span></td>
-  <td>EUR ${num(s.pay)} <span class="muted">${LABEL.basis[p.stipend.basis] ?? p.stipend.basis}</span></td>
-  <td>EUR ${num(s.floor)}</td>
-  <td class="${s.surplus < 0 ? 'neg' : 'pos'}"><b style="color:inherit">${s.surplus < 0 ? '-' : '+'}EUR ${num(Math.abs(s.surplus))}</b></td>
-  <td class="muted" style="font-size:13px">${esc(s.basis)} · <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.title)}</a></td>
+  <td data-label="Pay / month">EUR ${num(s.pay)} <span class="muted">${LABEL.basis[p.stipend.basis] ?? p.stipend.basis}</span></td>
+  <td data-label="Official minimum">EUR ${num(s.floor)}</td>
+  <td data-label="Left over" class="${s.surplus < 0 ? 'neg' : 'pos'}"><b style="color:inherit">${s.surplus < 0 ? '-' : '+'}EUR ${num(Math.abs(s.surplus))}</b></td>
+  <td data-label="Basis" class="muted" style="font-size:13px">${esc(s.basis)} · <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.title)}</a></td>
 </tr>`).join('');
 })();
 </script>
